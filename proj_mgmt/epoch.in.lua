@@ -52,6 +52,16 @@ _G._DEBUG      = false
 local posix    = require("posix")
 local readlink = posix.readlink
 local stat     = posix.stat
+do
+   -- luaposix > 37.0 removed posix.stat(); use posix.sys.stat when available.
+   local ok, S = pcall(require, "posix.sys.stat")
+   if (ok and S and S.lstat) then
+      stat = function(p)
+         local i = S.lstat(p)
+         return i and {type = (S.S_ISLNK(i.st_mode) ~= 0) and "link" or "other"}
+      end
+   end
+end
 
 local arg_0    = arg[0]
 local st       = stat(arg_0)
@@ -79,6 +89,7 @@ package.path  = LuaCommandName_dir .. "../tools/?.lua;"      ..
 package.cpath = LuaCommandName_dir .. "../lib/?.so;"..
                 sys_lua_cpath
 
+require("posixCompat")
 require("strict")
 local epoch = false
 _G._DEBUG   = false               -- Required by the new lua posix

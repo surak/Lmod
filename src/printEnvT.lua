@@ -16,6 +16,16 @@ _G._DEBUG      = false
 local posix    = require("posix")
 local readlink = posix.readlink
 local stat     = posix.stat
+do
+   -- luaposix > 37.0 removed posix.stat(); use posix.sys.stat when available.
+   local ok, S = pcall(require, "posix.sys.stat")
+   if (ok and S and S.lstat) then
+      stat = function(p)
+         local i = S.lstat(p)
+         return i and {type = (S.S_ISLNK(i.st_mode) ~= 0) and "link" or "other"}
+      end
+   end
+end
 
 local st       = stat(arg_0)
 while (st.type == "link") do

@@ -1,5 +1,5 @@
 _G._DEBUG       = false
-local posix     = require("posix")
+local posix     = require("posixCompat")
 
 require("strict")
 

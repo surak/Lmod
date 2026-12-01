@@ -2,7 +2,7 @@
 -- -*- lua -*-
 
 _G._DEBUG    = false
-local posix  = require("posix")
+local posix  = require("posixCompat")
 
 Version = "1.1"
 

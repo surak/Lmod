@@ -3,7 +3,7 @@
 -- @module StandardPackage
 
 _G._DEBUG       = false               -- Required by the new lua posix
-local posix     = require("posix")
+local posix     = require("posixCompat")
 
 require("strict")
 --------------------------------------------------------------------------
