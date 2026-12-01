@@ -174,7 +174,8 @@ local function l_cleanPath(value)
    local pathA  = {}
 
    local idx = 0
-   for path in value:split(':') do
+   for path_ in value:split(':') do
+      local path = path_
       idx = idx + 1
       path = path_regularize(path)
       if (pathT[path] == nil) then

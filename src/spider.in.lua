@@ -781,7 +781,8 @@ function localSoftware(xml, name, t)
    local value  = "unknown"
    local domain = "unknown"
    local category = t.Category or ""
-   for entry in category:split(",") do
+   for entry_ in category:split(",") do
+      local entry = entry_
       entry        = entry:trim()
       local entryL = entry:lower()
       if (value == "unknown") then

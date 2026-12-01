@@ -84,7 +84,8 @@ local function l_process(kind, value)
    local moduleT     = moduleStack[iStack].moduleT
 
    local a           = moduleT[kind] or {}
-   for path in value:split(":") do
+   for path_ in value:split(":") do
+      local path = path_
       path         = path_regularize(path)
       a[path]      = 1
    end
@@ -1506,7 +1507,8 @@ end
 
 
 function M.dictModules(self, T,tbl)
-   for kk,vv in pairs(T) do
+   for kk_,vv in pairs(T) do
+      local kk = kk_
       kk      = kk:gsub("%.lua$","")
       tbl[kk] = 0
       if (next(vv.children)) then

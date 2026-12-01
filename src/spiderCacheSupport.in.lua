@@ -142,7 +142,8 @@ function buildFromEnvVars(cacheDirs, updateFn)
    end
 
    local i = 0
-   for dir in cacheDirs:split(":") do
+   for dir_ in cacheDirs:split(":") do
+      local dir = dir_
       dir = path_regularize(dir)
       i = i + 1
       scDescriptT[i] = { dir = dir, timestamp = updateFn}

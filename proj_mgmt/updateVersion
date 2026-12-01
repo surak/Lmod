@@ -68,7 +68,8 @@ function main()
    fh:close()
 
    fh    = io.open(fn,"w")
-   for line in whole:split("\n") do
+   for line_ in whole:split("\n") do
+      local line = line_
       for i = 1,#patternA do
          local pattern = patternA[i][1]
          local value   = patternA[i][2]

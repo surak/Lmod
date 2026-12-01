@@ -177,7 +177,8 @@ function Category(...)
       for _, info in pairs(v) do
          local category = info.Category or ""
 
-         for entry in category:split(",") do
+         for entry_ in category:split(",") do
+            local entry = entry_
             entry = entry:trim()
             add_module(entry, sn)
          end

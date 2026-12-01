@@ -346,7 +346,8 @@ local function l_readCacheFile(self, mpathA, spiderTFnA)
             mrc:import(_G.mrcT, _G.mrcMpathT)
 
             local G_spiderT = _G.spiderT
-            for k, v in pairs(G_spiderT) do
+            for k_, v in pairs(G_spiderT) do
+               local k = k_
                --dbg.print{"spiderT dir: ", k,", mDT[k]: ",mDT[k],"\n"}
                if ( k:sub(1,1) == '/' ) then
                   local dirTime = mDT[k] or 0

@@ -389,7 +389,8 @@ function readAdmin()
       local value = nil
       local a     = {}
 
-      for v in whole:split("\n") do
+      for v_ in whole:split("\n") do
+         local v = v_
          repeat
             v = v:gsub("%s+$","")
 
@@ -1118,7 +1119,8 @@ function initialize_lmod()
    end
 
    local lmodPath = cosmic:value("LMOD_PACKAGE_PATH")
-   for path in lmodPath:split(":") do
+   for path_ in lmodPath:split(":") do
+      local path = path_
       path = path .. "/"
       path = path:gsub("//+","/")
       package.path  = path .. "?.lua;"      ..

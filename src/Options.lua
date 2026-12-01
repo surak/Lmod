@@ -103,7 +103,8 @@ function M.singleton(self, usage)
    
    local style = cosmic:value("LMOD_AVAIL_STYLE")
 
-   for s in style:split(":") do
+   for s_ in style:split(":") do
+      local s = s_
       icnt = icnt + 1
       if (s:sub(1,1) == "<" and s:sub(-1,-1) == ">") then
          s            = s:sub(2,-2)

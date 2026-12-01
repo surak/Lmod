@@ -98,7 +98,8 @@ local function l_parse_updateFn_hook(updateSystemFn, t)
    local whole       = f:read("*all")
    f:close()
 
-   for line in whole:split("\n") do
+   for line_ in whole:split("\n") do
+      local line = line_
       line = line:trim()
       if (not line:find("^[#!-]")) then
          local i =  line:find("=")

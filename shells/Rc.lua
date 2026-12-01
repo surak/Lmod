@@ -128,7 +128,8 @@ function Rc.echo(self, ...)
          if (whole:sub(-1) == "\n") then
             whole = whole:sub(1,-2)
          end
-         for line in whole:split("\n") do
+         for line_ in whole:split("\n") do
+            local line = line_
             line = line:gsub("'","''")
             stdout:write("echo '",line,"';\n")
          end

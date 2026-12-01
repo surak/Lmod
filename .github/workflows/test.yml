@@ -7,7 +7,7 @@ jobs:
       strategy:
         matrix:
           os: [ubuntu-latest, macos-latest]
-          luaVersion: ["5.4", "5.3", "5.2", "5.1"]
+          luaVersion: ["5.5", "5.4", "5.3", "5.2", "5.1"]
       steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -18,11 +18,11 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: sudo apt install tcsh tcl tcl-dev uuid r-base r-base-dev cmake fish tclsh zsh ksh
       - name: set up lua
-        uses: leafo/gh-actions-lua@v10
+        uses: leafo/gh-actions-lua@v13
         with:
           luaVersion: ${{ matrix.luaVersion }}
       - name: install luarocks
-        uses: leafo/gh-actions-luarocks@v4
+        uses: leafo/gh-actions-luarocks@v6
       - name: install lua dependencies
         run: |
           luarocks install luaposix
