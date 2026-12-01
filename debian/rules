@@ -13,6 +13,8 @@ TDIR=debian/lmod
 override_dh_auto_configure:
 	dh_auto_configure -- \
 		--with-mode=0755 \
+		--with-lua=/usr/bin/lua5.4 \
+		--with-luac=/usr/bin/luac5.4 \
 		PS=/bin/ps
 
 override_dh_auto_test:

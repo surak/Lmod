@@ -1,4 +1,4 @@
-FROM debian:12
+FROM debian:13
 
 # Optionally, add incoming to sources.list
 #RUN echo 'deb http://incoming.debian.org/debian-buildd buildd-unstable main contrib non-free' > /etc/apt/sources.list.d/incoming.list
@@ -29,14 +29,13 @@ RUN apt-get update \
     po-debconf \
     quilt \
     tcl-dev \
-    liblua5.3-dev \
+    liblua5.4-dev \
     git \
     nano \
     lua-filesystem \
-    lua-json \
     lua-posix \
     lua-term \
-    lua5.3 \
+    lua5.4 \
     procps \
     pkg-config \
     bc
