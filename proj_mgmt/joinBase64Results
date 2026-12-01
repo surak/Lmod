@@ -291,7 +291,8 @@ function lmod_stack(shell, whole)
          local b = {}
          b[#b+1] = name
          b[#b+1] = sep
-         for v in str:split(":") do
+         for v_ in str:split(":") do
+            local v = v_
             v = (v ~= "false") and decode64(v) or "false"
             b[#b+1] = v:multiEscaped()
             b[#b+1] = ":"
