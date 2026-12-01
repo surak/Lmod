@@ -2,7 +2,7 @@
 -- A collection of useful file operations.
 -- @module fileOps
 _G._DEBUG       = false                     -- Required by luaposix 33
-local posix     = require("posix")
+local posix     = require("posixCompat")
 
 require("strict")
 
