@@ -45,9 +45,9 @@ RUN mkdir /tmp/git-repo; cd /tmp/git-repo ; \
     git clone https://github.com/surak/Lmod.git ; \
     cd Lmod ; \
     git fetch --tags; \
-    git checkout tags/9.5.1 ; \ 
+    git checkout tags/9.5.3 ; \ 
     git checkout origin/debian debian docker ; \
     cd Lmod ; debuild -b -uc -us; \
-    cd .. ; dpkg -i ./lmod_9.5.1_all.deb ; \ 
+    cd .. ; dpkg -i ./lmod_9.5.3_all.deb ; \ 
     bash -c "source /etc/profile.d/lmod.sh; module --version"
 
